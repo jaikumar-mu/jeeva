@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "in.swpcad.www.twa",
+        "sha256_cert_fingerprints": ["57:27:FE:4C:82:E6:D0:C3:68:9E:96:50:B6:37:EB:A0:49:0D:43:CA:11:D5:36:F8:C4:5D:EA:C8:AF:BA:1E:F6"]
+      }
+    }]
