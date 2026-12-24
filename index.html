@@ -482,6 +482,7 @@ function closeSelfCertification() {
 
 if (selfCertLink) selfCertLink.addEventListener('click', openSelfCertification);
 if (selfCertClose) selfCertClose.addEventListener('click', closeSelfCertification);
+if (location.hash === '#self-certification') openSelfCertification();
 
 </script>
 
