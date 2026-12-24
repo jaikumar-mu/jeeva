@@ -250,9 +250,9 @@ body.fmb-ladder-active .main{margin-left:0}
   <div class="nav-title">Main Menu</div>
   <nav class="nav">
     <a class="active" href="#home"><span class="icon">⌂</span>Home</a>
-    <a href="#self-certification" id="selfCertificationLink"><span class="icon">✓</span>Residential - Self And Scrunity</a>
+    <a href="#self-certification" id="selfCertificationLink"><span class="icon">✓</span>Residential - Self And Scrutiny</a>
     <a href="#fmb-tools" id="fmbToolsLink"><span class="icon">▤</span>FMB / Village Map / Ward Map</a>
-    <a href="#fmb-ladder" id="fmbLadderLink"><span class="icon">☷</span>FMB Ladder Drawing</a>
+    <a href="#commercial" id="commercialLink"><span class="icon">☷</span>Commercial - Self And Scrutiny</a>
     <a href="#tools" id="toposketchLink"><span class="icon">⌘</span>Toposketch</a>
     <a href="#tncdrbr-rule" id="tncdrbrRuleLink"><span class="icon">§</span>TNCDRBR RULE</a>
     <a href="#download-swp-cad" id="downloadSwpCadLink"><span class="icon">⇩</span>Download SWP CAD</a>
@@ -274,6 +274,10 @@ body.fmb-ladder-active .main{margin-left:0}
 <div class="fmb-overlay" id="fmbOverlay" aria-hidden="true">
   <button class="fmb-close" type="button" id="fmbClose">← Back to Home</button>
   <iframe class="fmb-frame" id="fmbFrame" title="FMB / Village Map / Ward Map"></iframe>
+</div>
+<div class="self-cert-overlay" id="commercialOverlay" aria-hidden="true">
+  <button class="self-cert-close" type="button" id="commercialClose">← Back to Home</button>
+  <iframe class="self-cert-frame" id="commercialFrame" title="Commercial - Self And Scrutiny"></iframe>
 </div>
 <div class="fmb-ladder-overlay" id="fmbLadderOverlay" aria-hidden="true">
   <button class="fmb-ladder-close" type="button" id="fmbLadderClose">← Back to Home</button>
@@ -677,6 +681,25 @@ PCFET0NUWVBFIGh0bWw+CjxodG1sIGxhbmc9ImVuIj4KPGhlYWQ+CjxtZXRhIGNoYXJzZXQ9IlVURi04
   document.querySelectorAll('.open-fmb-ladder').forEach(a=>a.addEventListener('click',openLadder));
   if(close)close.addEventListener('click',closeLadder);
   if(location.hash==='#fmb-ladder')openLadder();
+})();
+</script>
+<script>
+// Commercial - Self And Scrutiny: its own file, loaded only when it is opened
+(function(){
+  const link=document.getElementById('commercialLink'),overlay=document.getElementById('commercialOverlay'),frame=document.getElementById('commercialFrame'),close=document.getElementById('commercialClose');
+  function openCom(e){
+    if(e)e.preventDefault();
+    if(!frame.getAttribute('src'))frame.src='/commercial.html?v=fffac587';
+    overlay.classList.add('open');document.body.classList.add('self-cert-active');overlay.setAttribute('aria-hidden','false');
+    document.querySelectorAll('.nav a').forEach(a=>a.classList.remove('active'));link.classList.add('active');
+    document.body.style.overflow='hidden';
+  }
+  function closeCom(){
+    overlay.classList.remove('open');document.body.classList.remove('self-cert-active');overlay.setAttribute('aria-hidden','true');
+    link.classList.remove('active');document.body.style.overflow='';window.scrollTo({top:0,behavior:'smooth'});
+  }
+  link.addEventListener('click',openCom);close.addEventListener('click',closeCom);
+  if(location.hash==='#commercial')openCom();
 })();
 </script>
 <script>if("serviceWorker" in navigator&&location.protocol==="https:"){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});}</script>
