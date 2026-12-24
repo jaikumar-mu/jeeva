@@ -237,7 +237,7 @@ window.swpPay = (function () {
   }
   async function pay() {
     if (busy || !job) return; lock(true); msg("Opening Razorpay\u2026", true); var j = job, o;
-    try { await script(); } catch (e) { lock(false); return msg("Razorpay could not load. Check the internet connection and try again."); }
+    try { await script().catch(function () { return new Promise(function (r) { setTimeout(r, 1200); }).then(script); }).catch(function () { return new Promise(function (r) { setTimeout(r, 2500); }).then(script); }); } catch (e) { lock(false); return msg("Razorpay could not load. Check the internet connection and try again."); }
     try { o = await ask({ cmd: "order", kind: j.k, tool: TOOL, area: j.a }); } catch (e) { o = { err: "The payment server could not be reached. Try again." }; }
     if (job !== j) return; if (o.err) { lock(false); return msg(o.err); }
     wr(KO, rd(KO).filter(function (q) { return q.at > Date.now() - 7 * 864e5; }).concat({ id: o.order, k: j.k, a: j.a, t: TOOL, at: Date.now() }));
