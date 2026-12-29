@@ -174,10 +174,10 @@ document.querySelectorAll('.tab').forEach(tab=>{
 
 
 <script>
-// ---- payment per plan (from 1 January 2027): Self-Certification / Scrutiny downloads ----
+// ---- payment per plan (from 29 December 2026): Self-Certification / Scrutiny downloads ----
 // The price, the start date and the proof of payment come from the SWP CAD server; no secret is in this page.
 window.swpPay = (function () {
-  var API = "https://plangen-api-562099539260.asia-south1.run.app/api/pay", START = Date.parse("2027-01-01T00:00:00+05:30"), TOOL = "com";
+  var API = "https://plangen-api-562099539260.asia-south1.run.app/api/pay", START = Date.parse("2026-12-29T00:00:00+05:30"), TOOL = "com";
   var KT = "swp_plan_pass", KO = "swp_plan_orders", CF = null, busy = false, job = null;
   var LABEL = { self: "Self-Certification", scr: "Scrutiny A2" };
   var test = false; try { test = /[?&]pay=test\b/.test(window.top.location.search); } catch (e) { }
