@@ -256,6 +256,7 @@ body.fmb-ladder-active .main{margin-left:0}
     <a href="#tools" id="toposketchLink"><span class="icon">⌘</span>Road Map</a>
     <a href="#tncdrbr-rule" id="tncdrbrRuleLink"><span class="icon">§</span>TNCDRBR RULE</a>
     <a href="#download-swp-cad" id="downloadSwpCadLink"><span class="icon">⇩</span>Download SWP CAD</a>
+    <a href="#ctb-pen" id="ctbPenLink"><span class="icon">✎</span>Ctb And PenAssign</a>
     <a href="#process"><span class="icon">✓</span>How It Works</a>
   </nav>
 
@@ -323,6 +324,53 @@ body.fmb-ladder-active .main{margin-left:0}
     </div>
   </div>
 </div>
+
+<div class="swp-cad-download-overlay" id="ctbPenOverlay" aria-hidden="true">
+  <div class="swp-cad-download-panel" role="dialog" aria-modal="true" aria-labelledby="ctbPenTitle">
+    <div class="swp-cad-download-head">
+      <div>
+        <h2 id="ctbPenTitle">Ctb And PenAssign</h2>
+        <p>AutoCAD print files for the Scrutiny A2 sheet.</p>
+      </div>
+      <button class="swp-cad-download-close" type="button" id="ctbPenClose">← Back to Home</button>
+    </div>
+    <div class="swp-cad-download-body">
+      <div class="swp-cad-download-card">
+        <div>
+          <h3>SWP_SCRUTINY.ctb</h3>
+          <p>Plot style file: prints the Scrutiny A2 DXF from AutoCAD like the Scrutiny PDF.</p>
+          <p style="margin-top:6px;font-size:11px;color:#7b8797">Install: in AutoCAD type <b>STYLESMANAGER</b> → copy the file into the folder that opens → choose <b>SWP_SCRUTINY.ctb</b> in the Plot window.</p>
+        </div>
+        <a class="swp-cad-download-btn" href="SWP_SCRUTINY.ctb" download="SWP_SCRUTINY.ctb">⇩ Download</a>
+      </div>
+      <div class="swp-cad-download-card" style="margin-top:14px">
+        <div>
+          <h3>SCPEN.VLX (Pen Assign)</h3>
+          <p>Sets the pen thickness and line types of an older Scrutiny A2 DXF for this plot style. Portal layer colours are not changed.</p>
+          <p style="margin-top:6px;font-size:11px;color:#7b8797">Use: in AutoCAD type <b>APPLOAD</b> → load SCPEN.VLX → type <b>SCPEN</b> → then plot with SWP_SCRUTINY.ctb. One Undo reverses it.</p>
+        </div>
+        <a class="swp-cad-download-btn" href="SCPEN.VLX" download="SCPEN.VLX">⇩ Download</a>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  const link=document.getElementById('ctbPenLink'),overlay=document.getElementById('ctbPenOverlay'),close=document.getElementById('ctbPenClose');
+  function show(on,e){
+    if(e)e.preventDefault();
+    overlay.classList.toggle('open',on);
+    overlay.setAttribute('aria-hidden',on?'false':'true');
+    document.body.style.overflow=on?'hidden':'';
+    document.querySelectorAll('.nav a').forEach(a=>a.classList.remove('active'));
+    (on?link:document.querySelector('.nav a[href="#home"]')).classList.add('active');
+  }
+  link.addEventListener('click',e=>show(true,e));
+  close.addEventListener('click',()=>show(false));
+  overlay.addEventListener('click',e=>{if(e.target===overlay)show(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('open'))show(false)});
+})();
+</script>
 
 <main class="main">
 <header class="topbar">
