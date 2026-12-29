@@ -252,6 +252,7 @@ body.fmb-ladder-active .main{margin-left:0}
     <a class="active" href="#home"><span class="icon">⌂</span>Home</a>
     <a href="#self-certification" id="selfCertificationLink"><span class="icon">✓</span>Residential - Self And Scrutiny</a>
     <a href="#fmb-tools" id="fmbToolsLink"><span class="icon">▤</span>TopoSketch - Survey No / Sub-Div No</a>
+    <a href="#swp-fmb-collector" id="fmbColLink"><span class="icon">▱</span>SWP FMB Collector</a>
     <a href="#commercial" id="commercialLink"><span class="icon">☷</span>Commercial - Self And Scrutiny</a>
     <a href="#tools" id="toposketchLink"><span class="icon">⌘</span>Road Map</a>
     <a href="#tncdrbr-rule" id="tncdrbrRuleLink"><span class="icon">§</span>TNCDRBR RULE</a>
@@ -357,6 +358,57 @@ body.fmb-ladder-active .main{margin-left:0}
 <script>
 (function(){
   const link=document.getElementById('ctbPenLink'),overlay=document.getElementById('ctbPenOverlay'),close=document.getElementById('ctbPenClose');
+  function show(on,e){
+    if(e)e.preventDefault();
+    overlay.classList.toggle('open',on);
+    overlay.setAttribute('aria-hidden',on?'false':'true');
+    document.body.style.overflow=on?'hidden':'';
+    document.querySelectorAll('.nav a').forEach(a=>a.classList.remove('active'));
+    (on?link:document.querySelector('.nav a[href="#home"]')).classList.add('active');
+  }
+  link.addEventListener('click',e=>show(true,e));
+  close.addEventListener('click',()=>show(false));
+  overlay.addEventListener('click',e=>{if(e.target===overlay)show(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('open'))show(false)});
+})();
+</script>
+
+<div class="swp-cad-download-overlay" id="fmbColOverlay" aria-hidden="true" style="align-items:flex-start;overflow:auto">
+  <div class="swp-cad-download-panel" style="margin:auto;max-height:none" role="dialog" aria-modal="true" aria-labelledby="fmbColTitle">
+    <div class="swp-cad-download-head">
+      <div>
+        <h2 id="fmbColTitle">SWP FMB Collector – Single Plots</h2>
+        <p>Chrome / Edge extension: TNGIS plot boundary to AutoCAD DXF.</p>
+      </div>
+      <button class="swp-cad-download-close" type="button" id="fmbColClose">← Back to Home</button>
+    </div>
+    <div class="swp-cad-download-body">
+      <div class="swp-cad-download-card">
+        <div>
+          <h3>SWP FMB Collector 6.0.1</h3>
+          <p><b>₹1,000 / year – unlimited plots.</b> Valid 1 year from the payment date. New users get 1 free plot to try.</p>
+          <p style="margin-top:6px;font-size:12px;color:#5b6b7e;line-height:1.7">Click the plots you need one by one, then export the DXF with survey no. and side lengths, or a map picture. The old name was SWP Plot Collector.</p>
+        </div>
+        <a class="swp-cad-download-btn" href="SWP_FMB_Collector_v6.0.1.zip" download="SWP_FMB_Collector_v6.0.1.zip">⇩ Download</a>
+      </div>
+      <div class="swp-cad-download-card" style="margin-top:14px">
+        <div>
+          <h3>How to install</h3>
+          <p style="margin-top:6px;font-size:12px;color:#5b6b7e;line-height:1.7">1. Extract the ZIP to a folder that you keep.<br>2. Open <b>chrome://extensions</b> (Edge: <b>edge://extensions</b>) and switch on <b>Developer mode</b>.<br>3. If the old <b>SWP Plot Collector</b> is there, press <b>Remove</b> on it.<br>4. Press <b>Load unpacked</b> and choose the folder <b>SWP_FMB_Collector_v6.0.1</b>.<br>5. Open <b>tngis.tn.gov.in/apps/gi_viewer</b>, press F5 and log in with your mobile number.</p>
+        </div>
+      </div>
+      <div class="swp-cad-download-card" style="margin-top:14px">
+        <div>
+          <h3>Please note</h3>
+          <p style="margin-top:6px;font-size:12px;color:#5b6b7e;line-height:1.7">• This payment is only for SWP FMB Collector (Single Plots). SWP Collector (Multiple Plots) is another tool with its own payment.<br>• The TNGIS website gives about 50 plot searches, then a wait of about 1 hour. This is a limit of TNGIS, not of this tool.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  const link=document.getElementById('fmbColLink'),overlay=document.getElementById('fmbColOverlay'),close=document.getElementById('fmbColClose');
   function show(on,e){
     if(e)e.preventDefault();
     overlay.classList.toggle('open',on);
